@@ -1,0 +1,139 @@
+.hero-banner {
+  min-height: 480px;
+  background: linear-gradient(to top, #030712 30%, transparent 100%),
+              linear-gradient(to right, #030712 20%, transparent 60%),
+              url('https://image.tmdb.org/t/p/original/') center/cover no-repeat;
+  background-color: #1a1a2e;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  border-color: #a855f7;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.movie-card .info {
+  padding: 12px;
+}
+
+.movie-card .info h4 {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card .info p {
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.page-btn {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background 0.2s;
+}
+
+.page-btn:hover {
+  background: #a855f7;
+  border-color: #a855f7;
+}
+
+.page-btn.active {
+  background: #a855f7;
+  border-color: #a855f7;
+  font-weight: 700;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-box {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 16px;
+  max-width: 540px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.modal-box img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-body h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-body p {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.modal-body .meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #a855f7;
+  margin-bottom: 16px;
+}
+
+.close-btn {
+  background: #374151;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.close-btn:hover {
+  background: #4b5563;
+}

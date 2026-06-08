@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rankim's Movie Discovery App </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+<!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 bg-gray-950 border-b border-gray-800 px-6 py-4">
+    <div class="flex justify-between items-center">
+      <h1 class="text-xl font-bold text-purple-400">🎬 MovieDiscovery</h1>
+
+      
+      <div class="hidden md:flex items-center gap-4 flex-1 mx-8">
+        <a href="#" onclick="goToPage(1)" class="text-gray-400 hover:text-white text-sm">Home</a>
+        <a href="#hero" class="text-gray-400 hover:text-white text-sm">Featured</a>
+        <a href="#" onclick="loadTopRated()" class="text-gray-400 hover:text-white text-sm">Top Rated</a>
+        <a href="#" onclick="loadPopular()" class="text-gray-400 hover:text-white text-sm">Popular</a>
+        <div class="flex items-center gap-2 ml-auto">
+          <input id="search" type="text" placeholder="Search movies..."
+            class="bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-purple-400 w-56"
+          />
+          <button id="search-btn" class="bg-purple-500 hover:bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold">
+            Search
+          </button>
+        </div>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-gray-400 text-2xl">☰</button>
+    </div>
+
+    <div id="mobile-menu" style="display:none; flex-direction:column;" class="gap-4 pt-4 pb-2">
+      <input id="search-mobile" type="text" placeholder="Search movies..."
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-purple-400"
+      />
+      <button id="search-btn-mobile" class="bg-purple-500 text-white px-4 py-2 rounded-lg font-semibold w-full">
+        Search
+      </button>
+      <a href="#" onclick="goToPage(1); closeMobileMenu();" class="text-gray-400 hover:text-white text-sm">Home</a>
+      <a href="#" onclick="loadPopular(); closeMobileMenu();" class="text-gray-400 hover:text-white text-sm">Popular</a>
+      <a href="#" onclick="loadTopRated(); closeMobileMenu();" class="text-gray-400 hover:text-white text-sm">Top Rated</a>
+      <a href="#hero" onclick="closeMobileMenu();" class="text-gray-400 hover:text-white text-sm">Featured</a>
+    </div>
+  </nav> 
+
+  <!-- HERO -->
+  <section id="hero" class="hero-banner px-10 py-24 flex flex-col justify-end">
+    <p class="text-purple-400 text-sm mb-2">Featured Movie</p>
+    <h2 id="hero-title" class="text-4xl md:text-6xl font-bold mb-3">Loading...</h2>
+    <p id="hero-desc" class="text-gray-300 max-w-xl mb-6 text-sm md:text-base"></p>
+    <div class="flex gap-3 items-center">
+      <span id="hero-year" class="text-gray-400 text-sm"></span>
+      <span id="hero-rating" class="text-purple-400 font-semibold text-sm"></span>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="px-6 py-10 max-w-7xl mx-auto">
+
+    <div class="flex justify-between items-center mb-6">
+      <h3 id="section-title" class="text-2xl font-bold">Popular Movies</h3>
+      <p id="result-count" class="text-gray-400 text-sm"></p>
+    </div>
+
+    <!-- MOVIE GRID -->
+    <div id="grid" class="movie-grid"></div>
+
+    <!-- LOADING -->
+    <p id="loading" class="text-center text-gray-400 py-20">Loading movies...</p>
+
+    <!-- EMPTY -->
+    <p id="empty" style="display:none;" class="text-center text-gray-500 py-20">No movies found.</p>
+
+    <!-- PAGINATION -->
+    <div id="pagination" class="flex justify-center items-center gap-3 mt-10 flex-wrap"></div>
+
+  </section>
+
+  <footer class="text-center text-gray-600 text-sm py-6 border-t border-gray-800">
+    created by Rankim Nendelmwa Sunday
+    <span class="text-purple-500">Data from TMDB API</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
