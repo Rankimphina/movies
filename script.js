@@ -370,101 +370,45 @@ function openModal(id) {
     ? IMG_URL + movie.poster
     : "https://via.placeholder.com/540x280?text=No+Image";
 
-  // overlay
   const modal = document.createElement("div");
   modal.id = "modal";
-  modal.style.position = "fixed";
-  modal.style.inset = "0";
-  modal.style.top = "0";
-  modal.style.left = "0";
-  modal.style.width = "100%";
-  modal.style.height = "100%";
-  modal.style.background = "rgba(0,0,0,0.85)";
-  modal.style.zIndex = "9999";
-  modal.style.display = "flex";
-  modal.style.alignItems = "center";
-  modal.style.justifyContent = "center";
-  modal.style.padding = "20px";
-  modal.style.boxSizing = "border-box";
+  modal.className = "modal-overlay";
 
-  // box
   const box = document.createElement("div");
-  box.style.background = "#111827";
-  box.style.border = "1px solid #374151";
-  box.style.borderRadius = "16px";
-  box.style.maxWidth = "500px";
-  box.style.width = "100%";
-  box.style.overflow = "hidden";
+  box.className = "modal-box";
 
-  // image
   const img = document.createElement("img");
   img.src = poster;
   img.alt = movie.title;
-  img.style.width = "100%";
-  img.style.height = "260px";
-  img.style.objectFit = "cover";
 
-  // body
   const body = document.createElement("div");
-  body.style.padding = "24px";
+  body.className = "modal-body";
 
-  // title
   const title = document.createElement("h2");
   title.textContent = movie.title;
-  title.style.fontSize = "1.4rem";
-  title.style.fontWeight = "700";
-  title.style.marginBottom = "8px";
-  title.style.color = "#ffffff";
 
-  // meta
   const meta = document.createElement("div");
-  meta.style.display = "flex";
-  meta.style.gap = "16px";
-  meta.style.marginBottom = "12px";
-  meta.style.color = "#a855f7";
-  meta.style.fontSize = "0.85rem";
+  meta.className = "meta";
   meta.innerHTML = "<span>📅 " + movie.year + "</span><span>⭐ " + movie.rating + "</span>";
 
-  // description
   const desc = document.createElement("p");
   desc.textContent = movie.description;
-  desc.style.color = "#9ca3af";
-  desc.style.fontSize = "0.875rem";
-  desc.style.lineHeight = "1.6";
-  desc.style.marginBottom = "20px";
 
-  // buttons row
   const btnRow = document.createElement("div");
-  btnRow.style.display = "flex";
-  btnRow.style.gap = "12px";
+  btnRow.className = "modal-buttons";
 
-  // trailer button
   const trailerBtn = document.createElement("button");
   trailerBtn.textContent = "🎬 Watch Trailer";
-  trailerBtn.style.background = "#a855f7";
-  trailerBtn.style.color = "#ffffff";
-  trailerBtn.style.border = "none";
-  trailerBtn.style.padding = "10px 20px";
-  trailerBtn.style.borderRadius = "8px";
-  trailerBtn.style.fontSize = "0.875rem";
-  trailerBtn.style.cursor = "pointer";
+  trailerBtn.className = "trailer-btn";
   trailerBtn.addEventListener("click", function() {
     watchTrailer(movie.id);
   });
 
-  // close button
   const closeBtn = document.createElement("button");
   closeBtn.textContent = "Close";
-  closeBtn.style.background = "#374151";
-  closeBtn.style.color = "#ffffff";
-  closeBtn.style.border = "none";
-  closeBtn.style.padding = "10px 20px";
-  closeBtn.style.borderRadius = "8px";
-  closeBtn.style.fontSize = "0.875rem";
-  closeBtn.style.cursor = "pointer";
+  closeBtn.className = "close-btn";
   closeBtn.addEventListener("click", closeModal);
 
-  // put it all together
   btnRow.appendChild(trailerBtn);
   btnRow.appendChild(closeBtn);
   body.appendChild(title);
@@ -476,7 +420,6 @@ function openModal(id) {
   modal.appendChild(box);
   document.body.appendChild(modal);
 
-  // close when clicking outside
   modal.addEventListener("click", function(e) {
     if (e.target === modal) closeModal();
   });
