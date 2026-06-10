@@ -1,4 +1,5 @@
-const API_KEY = "85b47ff7de0ee768ad63432b5f31b07d";
+// ─── CONFIG ──────────────────────────────────────────────────────
+const API_KEY = "88325b2ffa15dff757309db5eb0f8a1a";
 const BASE_URL = "https://api.themoviedb.org/3";
 const IMG_URL = "https://image.tmdb.org/t/p/w500";
 const BIG_IMG_URL = "https://image.tmdb.org/t/p/original";
@@ -24,7 +25,7 @@ const heroTitle    = document.getElementById("hero-title");
 const heroDesc     = document.getElementById("hero-desc");
 const heroYear     = document.getElementById("hero-year");
 const heroRating   = document.getElementById("hero-rating");
-const heroBanner   = document.querySelector(".hero-banner");
+const heroBanner   = document.getElementById("hero");
 const menuBtn      = document.getElementById("menu-btn");
 const mobileMenu   = document.getElementById("mobile-menu");
 
@@ -54,7 +55,7 @@ document.getElementById("search-btn-mobile").addEventListener("click", function(
 });
 
 
-// ─── NAV FUNCTIONS ───────────────────────────────────────────────
+// ─── NAV ─────────────────────────────────────────────────────────
 function loadPopular() {
   state.isSearching = false;
   state.query = "";
@@ -83,16 +84,13 @@ function getFromStorage(key) {
 }
 
 
-// ─── FETCH MOVIES ────────────────────────────────────────────────
+// ─── FETCH ───────────────────────────────────────────────────────
 async function fetchMovies(page) {
-  // decide endpoint based on mode
   const endpoint = state.mode === "toprated"
     ? "/movie/top-rated"
     : "/movie/popular";
 
-  // storage key includes mode so popular and toprated never mix
   const storageKey = state.mode + "_page_" + page;
-
   const cached = getFromStorage(storageKey);
   if (cached) {
     console.log("From storage:", storageKey);
@@ -107,15 +105,24 @@ async function fetchMovies(page) {
   return data;
 }
 
-
-// ─── FETCH SEARCH ────────────────────────────────────────────────
 async function fetchSearchResults(query, page) {
   const storageKey = "search_" + query + "_page_" + page;
-
   const cached = getFromStorage(storageKey);
   if (cached) return cached;
 
   const response = await fetch(BASE_URL + "/search/movie?api_key=" + API_KEY + "&query=" + query + "&page=" + page);
+  const data = await response.json();
+
+  saveToStorage(storageKey, data);
+  return data;
+}
+
+async function fetchTrailer(movieId) {
+  const storageKey = "trailer_" + movieId;
+  const cached = getFromStorage(storageKey);
+  if (cached) return cached;
+
+  const response = await fetch(BASE_URL + "/movie/" + movieId + "/videos?api_key=" + API_KEY);
   const data = await response.json();
 
   saveToStorage(storageKey, data);
@@ -140,13 +147,21 @@ class Movie {
       ? IMG_URL + this.poster
       : "https://via.placeholder.com/160x240?text=No+Image";
 
-    return '<div class="movie-card" onclick="openModal(' + this.id + ')">'
-      + '<img src="' + poster + '" alt="' + this.title + '" />'
+    const card = document.createElement("div");
+    card.className = "movie-card";
+    card.innerHTML =
+      '<img src="' + poster + '" alt="' + this.title + '" />'
       + '<div class="info">'
       + '<h4>' + this.title + '</h4>'
       + '<p>⭐ ' + this.rating + ' &nbsp;|&nbsp; ' + this.year + '</p>'
-      + '</div>'
       + '</div>';
+
+    const movieId = this.id;
+    card.addEventListener("click", function() {
+      openModal(movieId);
+    });
+
+    return card;
   }
 }
 
@@ -167,9 +182,10 @@ function buildMovieObjects(results) {
 }
 
 function buildGrid(movies) {
-  return movies.map(function(movie) {
-    return movie.toCard();
-  }).join("");
+  grid.innerHTML = "";
+  movies.forEach(function(movie) {
+    grid.appendChild(movie.toCard());
+  });
 }
 
 function findMovieById(id) {
@@ -197,6 +213,8 @@ function setHero(movie) {
       "linear-gradient(to top, #030712 30%, transparent 100%), " +
       "linear-gradient(to right, #030712 20%, transparent 60%), " +
       "url(" + BIG_IMG_URL + movie.backdrop + ")";
+    heroBanner.style.backgroundSize = "cover";
+    heroBanner.style.backgroundPosition = "center";
   }
 }
 
@@ -220,7 +238,7 @@ function showMovies(movies) {
   }
 
   empty.style.display = "none";
-  grid.innerHTML = buildGrid(movies);
+  buildGrid(movies);
 }
 
 
@@ -241,7 +259,7 @@ function buildPagination(currentPage, totalPages) {
 
   for (let i = start; i <= end; i++) {
     const btn = document.createElement("button");
-    btn.className = "page-btn" + (i === currentPage ? " active" : "");
+    btn.className = i === currentPage ? "page-btn active" : "page-btn";
     btn.textContent = i;
     (function(p) {
       btn.addEventListener("click", function() { goToPage(p); });
@@ -276,7 +294,7 @@ async function goToPage(page) {
       sectionTitle.textContent = state.mode === "toprated" ? "Top Rated Movies" : "Popular Movies";
     }
   } catch (error) {
-    loading.textContent = "Something went wrong. Check your internet connection.";
+    loading.textContent = "Something went wrong. Check your connection.";
     console.log("Error:", error);
     return;
   }
@@ -320,10 +338,27 @@ async function handleSearch() {
 }
 
 searchBtn.addEventListener("click", handleSearch);
-
 searchInput.addEventListener("keydown", function(e) {
   if (e.key === "Enter") handleSearch();
 });
+
+
+// ─── TRAILER ─────────────────────────────────────────────────────
+async function watchTrailer(movieId) {
+  const data = await fetchTrailer(movieId);
+
+  const trailers = data.results.filter(function(video) {
+    return video.site === "YouTube" && video.type === "Trailer";
+  });
+
+  if (trailers.length === 0) {
+    alert("No trailer available for this movie.");
+    return;
+  }
+
+  const trailer = trailers[0];
+  window.open("https://www.youtube.com/watch?v=" + trailer.key, "_blank");
+}
 
 
 // ─── MODAL ───────────────────────────────────────────────────────
@@ -336,23 +371,53 @@ function openModal(id) {
     : "https://via.placeholder.com/540x280?text=No+Image";
 
   const modal = document.createElement("div");
-  modal.className = "modal-overlay";
   modal.id = "modal";
+  modal.className = "modal-overlay";
 
-  modal.innerHTML =
-    '<div class="modal-box">'
-    + '<img src="' + poster + '" alt="' + movie.title + '" />'
-    + '<div class="modal-body">'
-    + '<h2>' + movie.title + '</h2>'
-    + '<div class="meta">'
-    + '<span>📅 ' + movie.year + '</span>'
-    + '<span>⭐ ' + movie.rating + '</span>'
-    + '</div>'
-    + '<p>' + movie.description + '</p>'
-    + '<button class="close-btn" onclick="closeModal()">Close</button>'
-    + '</div>'
-    + '</div>';
+  const box = document.createElement("div");
+  box.className = "modal-box";
 
+  const img = document.createElement("img");
+  img.src = poster;
+  img.alt = movie.title;
+
+  const body = document.createElement("div");
+  body.className = "modal-body";
+
+  const title = document.createElement("h2");
+  title.textContent = movie.title;
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.innerHTML = "<span>📅 " + movie.year + "</span><span>⭐ " + movie.rating + "</span>";
+
+  const desc = document.createElement("p");
+  desc.textContent = movie.description;
+
+  const btnRow = document.createElement("div");
+  btnRow.className = "modal-buttons";
+
+  const trailerBtn = document.createElement("button");
+  trailerBtn.textContent = "🎬 Watch Trailer";
+  trailerBtn.className = "trailer-btn";
+  trailerBtn.addEventListener("click", function() {
+    watchTrailer(movie.id);
+  });
+
+  const closeBtn = document.createElement("button");
+  closeBtn.textContent = "Close";
+  closeBtn.className = "close-btn";
+  closeBtn.addEventListener("click", closeModal);
+
+  btnRow.appendChild(trailerBtn);
+  btnRow.appendChild(closeBtn);
+  body.appendChild(title);
+  body.appendChild(meta);
+  body.appendChild(desc);
+  body.appendChild(btnRow);
+  box.appendChild(img);
+  box.appendChild(body);
+  modal.appendChild(box);
   document.body.appendChild(modal);
 
   modal.addEventListener("click", function(e) {

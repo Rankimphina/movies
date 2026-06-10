@@ -2,8 +2,9 @@
   min-height: 480px;
   background: linear-gradient(to top, #030712 30%, transparent 100%),
               linear-gradient(to right, #030712 20%, transparent 60%),
-              url('https://image.tmdb.org/t/p/original/') center/cover no-repeat;
-  background-color: #1a1a2e;
+              #1a1a2e;
+  background-size: cover;
+  background-position: center;
 }
 
 .movie-grid {
@@ -72,30 +73,33 @@
   font-weight: 700;
 }
 
-/* Modal */
 .modal-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .modal-box {
   background: #111827;
   border: 1px solid #374151;
   border-radius: 16px;
-  max-width: 540px;
+  max-width: 500px;
   width: 100%;
   overflow: hidden;
 }
 
 .modal-box img {
   width: 100%;
-  height: 280px;
+  height: 260px;
   object-fit: cover;
 }
 
@@ -104,24 +108,44 @@
 }
 
 .modal-body h2 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
   margin-bottom: 8px;
-}
-
-.modal-body p {
-  color: #9ca3af;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: 12px;
+  color: #ffffff;
 }
 
 .modal-body .meta {
   display: flex;
   gap: 12px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: #a855f7;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+}
+
+.modal-body p {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.trailer-btn {
+  background: #a855f7;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.trailer-btn:hover {
+  background: #9333ea;
 }
 
 .close-btn {
